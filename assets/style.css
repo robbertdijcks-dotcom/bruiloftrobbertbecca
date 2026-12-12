@@ -1,0 +1,256 @@
+/*
+VOICE   feestelijk en elegant, je-vorm
+IDEA    de uitnodigingskaart (versie 21) als webpagina: wit papier, de blauw-witte bloem, gekruiste gouden lijst
+PICTURE de kaart in de hero met de bloem linksboven en rechtsonder, zachte blauwe aquarelvlekken eromheen
+COLOUR  wit en ivoor, inkt middernachtblauw, goud alleen in lijnen en kleine kapitalen, aquarelblauw als waas
+TYPE    Pinyon Script (namen, koppen), Cormorant SC (labels, data), Cormorant Garamond (tekst)
+LAYOUT  rustige banden tot 1080px, de tijdlijn horizontaal op groot scherm en verticaal op de telefoon
+*/
+:root{--ink:#14213D;--blue:#284B86;--blue2:#5B7FBF;--gold:#C9A45C;--goldtxt:#8C6A28;--paper:#FFFFFF;--ivory:#FBF9F4;--line:#E6DCC6;--muted:#4A5675;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17.5px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:var(--blue)}
+h1,h2,h3{font-weight:400;margin:0}
+[hidden]{display:none!important}
+.sc{font-family:"Cormorant SC","Cormorant Garamond",serif;font-weight:500;text-transform:lowercase;letter-spacing:.16em}
+.band{position:relative;overflow:hidden;padding:clamp(52px,7vw,88px) max(5vw,20px)}
+.ivory{background:var(--ivory)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto}
+.smal{max-width:640px}
+.center{text-align:center}
+.lab{display:block;font-family:"Cormorant SC","Cormorant Garamond",serif;font-weight:500;text-transform:lowercase;letter-spacing:.28em;font-size:14px;color:var(--goldtxt)}
+.h{font-family:"Pinyon Script",cursive;font-size:clamp(38px,5vw,50px);line-height:1.15;margin-top:4px;text-wrap:balance}
+.rule{display:flex;align-items:center;gap:10px;margin:12px 0 0}
+.center .rule{justify-content:center}
+.rule::before,.rule::after{content:"";width:40px;height:1px;background:var(--gold)}
+.rule i{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:600 16px/1 "Cormorant Garamond",serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--gold)}
+.btn.ghost:hover{background:var(--ivory)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible,.opt input:focus-visible+span{outline:2px solid var(--blue2);outline-offset:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,64px);align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:24px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(20px,3vw,36px);margin-top:30px}
+.card{background:#fff;border:1px solid var(--line);padding:22px 22px 20px}
+.card h3,.kaartje h3{font-family:"Cormorant SC","Cormorant Garamond",serif;font-weight:500;text-transform:lowercase;letter-spacing:.22em;font-size:15px;color:var(--goldtxt);margin-bottom:8px}
+.card p{margin:0 0 8px}.card p:last-child{margin:0}
+.kaartje{text-align:center;padding:0 4px}
+.kaartje p{margin:0}
+.kaartje::before{content:"";display:block;width:1px;height:26px;margin:0 auto 12px;background:var(--gold)}
+.muted{color:var(--muted);font-size:15.5px}
+
+/* aquarelvlekken en vervaagde bloemen als achtergrond */
+.hw{position:absolute;pointer-events:none;width:clamp(260px,40vw,520px);opacity:.95;z-index:0}
+.hw.tl{left:-6%;top:-4%;transform:scale(-1,-1)}
+.hw.br{right:-6%;bottom:-6%}
+.hw.sec{width:clamp(220px,32vw,420px);opacity:.75}
+.hw.sec.tr{right:-60px;top:-40px;transform:scaleY(-1)}
+.hw.sec.tl{left:-60px;top:-40px;transform:scale(-1,-1)}
+.hw.sec.bl2{left:-60px;bottom:-40px;transform:scaleX(-1)}
+.vb{position:absolute;pointer-events:none;z-index:0;width:clamp(150px,20vw,240px);opacity:.28;filter:blur(.5px) saturate(.8)}
+.vb.tr{right:-40px;top:-70px;transform:scaleY(-1);-webkit-mask-image:linear-gradient(to bottom left,#000 45%,transparent 80%);mask-image:linear-gradient(to bottom left,#000 45%,transparent 80%)}
+.vb.tl{left:-40px;top:-70px;transform:rotate(180deg);-webkit-mask-image:linear-gradient(to bottom right,#000 45%,transparent 80%);mask-image:linear-gradient(to bottom right,#000 45%,transparent 80%)}
+
+/* kopbalk */
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid rgba(201,164,92,.45)}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,20px)}
+.mono{font-family:"Pinyon Script",cursive;font-size:26px;line-height:1;text-decoration:none;color:var(--ink);white-space:nowrap}
+.mono b{font-weight:400;color:var(--goldtxt);margin:0 3px}
+.top nav{display:flex;gap:2px 20px;flex-wrap:wrap;justify-content:flex-end;font-family:"Cormorant SC","Cormorant Garamond",serif;font-weight:500;text-transform:lowercase;letter-spacing:.14em;font-size:14.5px}
+.top nav a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
+.top nav a:hover{border-color:var(--gold)}
+@media (max-width:760px){.top nav{display:none}}
+
+/* hero: de kaart */
+.hero{position:relative;overflow:hidden;background:var(--ivory);padding:clamp(28px,5vw,64px) max(4vw,14px)}
+.inv{position:relative;z-index:1;max-width:620px;margin:0 auto;background:#fff;padding:clamp(120px,17vw,150px) clamp(28px,7vw,70px) clamp(110px,15vw,140px);text-align:center;box-shadow:0 30px 60px -36px rgba(20,33,61,.35);overflow:hidden}
+.lijst{position:absolute;pointer-events:none;z-index:2}
+.lijst.l1{inset:clamp(24px,5%,34px) clamp(16px,4%,24px)}
+.lijst.l2{inset:clamp(16px,4%,24px) clamp(24px,5%,34px)}
+.lijst i{position:absolute;background:linear-gradient(135deg,#B8954E,#E9D6A0 30%,#C9A45C 55%,#B08A44)}
+.lijst .t{top:0;left:0;right:0;height:1px;transform-origin:left}
+.lijst .r{top:0;right:0;bottom:0;width:1px;transform-origin:top}
+.lijst .b{bottom:0;left:0;right:0;height:1px;transform-origin:right}
+.lijst .l{top:0;left:0;bottom:0;width:1px;transform-origin:bottom}
+.bl{position:absolute;pointer-events:none;z-index:1;width:47%;-webkit-mask-image:linear-gradient(to top left,#000 58%,transparent 82%);mask-image:linear-gradient(to top left,#000 58%,transparent 82%)}
+.bl.tl{left:-11%;top:0;margin-top:-14%;transform:rotate(180deg)}
+.bl.br{right:-13%;bottom:0;margin-bottom:-18%}
+.vl{position:absolute;pointer-events:none;z-index:0;width:70%;right:-14%;bottom:-12%}
+.kt{position:relative;z-index:3}
+.kt p{margin:0}
+.intro{font-size:13.5px;line-height:1.6;letter-spacing:.14em}
+.hwl{margin-top:8px!important;font-size:17px;letter-spacing:.36em;color:var(--goldtxt)}
+.names{font-family:"Pinyon Script",cursive;font-size:clamp(54px,9vw,74px);line-height:1.02;margin:10px 0 0}
+.names span{display:block;font-size:.62em;line-height:1;color:var(--goldtxt)}
+.dag{margin-top:16px!important;font-size:13.5px;letter-spacing:.26em}
+.datum{display:flex;align-items:center;justify-content:center;gap:12px;font-size:25px;letter-spacing:.08em;line-height:1.15;margin-top:2px!important}
+.datum i{width:1px;height:22px;background:var(--gold)}
+.uur{font-size:13.5px;letter-spacing:.2em;margin-top:4px!important}
+.hart{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:12px!important}
+.hart::before,.hart::after{content:"";width:28px;height:1px;background:var(--gold)}
+.plek{font-size:13.5px;line-height:1.7;margin-top:12px!important}
+.slot{font-family:"Pinyon Script",cursive;font-size:25px;line-height:1.2;color:var(--goldtxt);margin-top:8px!important}
+.count{display:flex;justify-content:center;gap:24px;margin:20px 0 0;font-size:14px;color:var(--muted)}
+.count strong{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;line-height:1.1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0!important}
+@media (max-width:600px){.bl{width:46%}.inv{padding-top:136px;padding-bottom:124px}.vb{width:130px;opacity:.2}}
+
+/* tijdlijn: gouden lijn, stipje per onderdeel, klein lijntje naar de tijd */
+.tijd{list-style:none;margin:34px 0 0;padding:0;position:relative}
+.tijd li{position:relative}
+.tijd time{font-family:"Cormorant SC","Cormorant Garamond",serif;font-weight:500;letter-spacing:.1em;font-size:17px;color:var(--goldtxt);font-variant-numeric:lining-nums}
+.tijd b{display:block;font-weight:600;font-size:18px}
+.tijd p{margin:2px 0 0;font-size:15.5px;color:var(--muted);line-height:1.45}
+@media (min-width:761px){
+  .tijd{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 14px}
+  .tijd::before{content:"";position:absolute;height:1px;background:var(--gold);top:43px;left:calc(50% / var(--n));right:calc(50% / var(--n))}
+  .tijd::after{content:"";position:absolute;top:41px;left:0;right:0;height:5px;background:radial-gradient(circle at 2.5px 2.5px,var(--gold) 2.4px,transparent 2.6px) left/5px 5px no-repeat,radial-gradient(circle at 2.5px 2.5px,var(--gold) 2.4px,transparent 2.6px) right/5px 5px no-repeat}
+  .tijd li{text-align:center}
+  .tijd time{display:block;line-height:24px}
+  .tijd li>i{display:block;position:relative;height:28px;margin-bottom:12px}
+  .tijd li>i::before{content:"";position:absolute;left:50%;top:2px;height:13px;width:1px;background:var(--gold)}
+  .tijd li>i::after{content:"";position:absolute;left:calc(50% - 3px);top:16px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+}
+@media (max-width:760px){
+  .tijd{max-width:420px;margin-left:auto;margin-right:auto}
+  .tijd::before{content:"";position:absolute;left:76px;top:10px;bottom:10px;width:1px;background:var(--gold)}
+  .tijd li{display:grid;grid-template-columns:60px 32px minmax(0,1fr);padding:0 0 18px}
+  .tijd time{grid-column:1;text-align:right;line-height:24px}
+  .tijd li>i{grid-column:2;position:relative}
+  .tijd li>i::before{content:"";position:absolute;left:4px;width:8px;top:11px;height:1px;background:var(--gold)}
+  .tijd li>i::after{content:"";position:absolute;left:13px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .tijd b,.tijd p{grid-column:3}
+  .tijd b{line-height:24px}
+}
+
+/* dresscode */
+.dc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(24px,4vw,56px);align-items:center}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:22px 14px}
+.sw{margin:0;text-align:center}
+.sw div{aspect-ratio:1;border-radius:50%;outline:1px solid var(--gold);outline-offset:5px;margin:8px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.sw figcaption{margin-top:10px;line-height:1.2}
+.sw figcaption i{display:block;font-size:17px;color:var(--ink)}
+.sw figcaption small{font-size:13.5px;color:var(--muted)}
+.sw.no div{position:relative;outline-color:var(--line);overflow:hidden}
+.sw.no div::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .6px),#B08B8B calc(50% - .6px),#B08B8B calc(50% + .6px),transparent calc(50% + .6px))}
+
+/* formulier */
+.panel{position:relative;background:#fff;border:1px solid var(--line);padding:clamp(24px,4vw,40px);overflow:hidden}
+form{display:grid;gap:16px;margin-top:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+label,.lbl{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:17.5px;margin-bottom:4px}
+.req{color:var(--goldtxt)}
+input[type=text],input[type=email],select,textarea{width:100%;min-height:46px;padding:10px 12px;font:17px/1.4 "Cormorant Garamond",Georgia,serif;color:var(--ink);background:var(--ivory);border:1px solid var(--line);border-radius:0;appearance:none}
+textarea{min-height:80px;resize:vertical}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.opt{position:relative;display:block;cursor:pointer;margin:0}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:10px;border:1px solid var(--line);background:var(--ivory);font:17px/1.3 "Cormorant Garamond",serif;transition:background .2s,color .2s}
+.opt input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#9B3B2E;font-size:16px;margin:0}
+.msg{text-align:center;padding:24px 8px 8px}
+.msg .lab{font-size:40px}
+
+.panel{position:relative;z-index:1;background:#fff;border:1px solid var(--line);padding:clamp(24px,4vw,40px);box-shadow:0 24px 50px -36px rgba(20,33,61,.35)}
+.gasten{display:grid;gap:8px}
+
+/* vragen */
+.faq{columns:2 340px;column-gap:48px;margin-top:18px}
+.faq details{break-inside:avoid;border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:48px;padding:8px 0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:18.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:24px;color:var(--goldtxt);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 14px;font-size:16.5px}
+
+footer{position:relative;overflow:hidden;background:#fff;color:var(--ink);text-align:center;padding:44px 20px 40px;border-top:1px solid rgba(201,164,92,.45)}
+footer .h{font-size:40px}
+footer .rule{justify-content:center}
+footer p{margin:4px 0}
+
+/* ===== animatie 2: gouden lijst tekent zich, daarna verschijnt de kaart ===== */
+html.js .lijst .t,html.js .lijst .b{transform:scaleX(0)}
+html.js .lijst .r,html.js .lijst .l{transform:scaleY(0)}
+html.js .kt>*,html.js .inv>.bl{opacity:0}
+@keyframes lx{to{transform:scaleX(1)}}
+@keyframes ly{to{transform:scaleY(1)}}
+@keyframes inkom{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes verschijn{to{opacity:1}}
+.go .lijst .t{animation:lx .7s ease-out forwards}
+.go .lijst .r{animation:ly .7s ease-out .7s forwards}
+.go .lijst .b{animation:lx .7s ease-out 1.4s forwards}
+.go .lijst .l{animation:ly .7s ease-out 2.1s forwards}
+.go .lijst.l2 i{animation-delay:calc(var(--d,0s) + .25s)}
+.go .lijst.l2 .r{--d:.7s}.go .lijst.l2 .b{--d:1.4s}.go .lijst.l2 .l{--d:2.1s}
+.go .inv>.bl.tl{animation:verschijn 1.6s ease .2s forwards}
+.go .inv>.bl.br{animation:verschijn 1.6s ease .6s forwards}
+.go .kt>*{animation:inkom .9s ease forwards;animation-delay:calc(.45s + var(--i,0) * .12s)}
+.kt>:nth-child(2){--i:1}.kt>:nth-child(3){--i:2}.kt>:nth-child(4){--i:3}.kt>:nth-child(5){--i:4}.kt>:nth-child(6){--i:5}.kt>:nth-child(7){--i:6}.kt>:nth-child(8){--i:7}.kt>:nth-child(9){--i:8}.kt>:nth-child(10){--i:9}.kt>:nth-child(n+11){--i:10}
+.go .kt>.note{animation:none;opacity:1}
+
+/* ===== animatie 1: onderdelen komen zacht binnen bij het scrollen ===== */
+html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+html.js .rv.in{opacity:1;transform:none}
+
+/* ===== animatie 3: envelop als welkom ===== */
+.env-wrap{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:radial-gradient(ellipse at 50% 40%,#FFFFFF 0%,#FAF7F0 60%,#EFE8DA 100%);transition:opacity .8s ease}
+.env-wrap.weg{opacity:0;pointer-events:none}
+.env{position:relative;width:min(86vw,440px);aspect-ratio:3/2;padding:0;border:0;background:none;cursor:pointer;perspective:1400px;margin-top:22vh}
+.env span{position:absolute;display:block}
+.env-back{inset:0;background:#1B2C4E;border-radius:3px;box-shadow:0 34px 60px -30px rgba(20,33,61,.7)}
+.env-card{left:6%;right:6%;top:7%;bottom:7%;background:#fff;border:1px solid #E6DCC6;z-index:2;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform 1s cubic-bezier(.2,.7,.2,1) .6s}
+.env-names{position:static!important;font-family:"Pinyon Script",cursive;font-size:clamp(28px,7vw,40px);color:var(--ink)}
+.env-names i{font-style:normal;color:var(--goldtxt);font-family:Italiana,serif;font-size:.6em}
+.env-date{position:static!important;font-family:Italiana,serif;color:var(--goldtxt);font-size:16px}
+.env-front{inset:0;z-index:3;background:#22355F;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);border-radius:3px}
+.env-flap{left:0;right:0;top:0;height:58%;z-index:4;background:#2A4270;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,z-index 0s linear .35s;backface-visibility:visible}
+.env-seal{left:50%;top:58%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;z-index:5;display:flex!important;align-items:center;justify-content:center;background:radial-gradient(circle at 36% 32%,#D9BD7E,#B8954E 62%,#8E6F33);box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 0 0 3px rgba(94,71,24,.25);font-family:Italiana,serif;font-size:18px;color:#5E4718;transition:opacity .3s ease}
+.env-seal i{font-style:normal;font-family:"Pinyon Script",cursive;margin:0 1px}
+.env.open .env-flap{transform:rotateX(180deg);z-index:1}
+.env.open .env-seal{opacity:0}
+.env.open .env-card{transform:translateY(-58%)}
+.env-hint{margin:0;font-style:italic;color:#4A5675;font-size:17px}
+.env-skip{background:none;border:0;color:#4A5675;font:15px "Cormorant Garamond",serif;text-decoration:underline;cursor:pointer;min-height:44px;padding:8px 14px}
+@media (max-width:600px){.env{margin-top:14vh}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.js .lijst i{transform:none!important}
+  html.js .kt>*,html.js .inv>.bl,html.js .rv{opacity:1!important;transform:none!important}
+  .bl.tl{transform:rotate(180deg)!important}
+}
+
+.kaartje a,.faq a,.muted a{overflow-wrap:anywhere}
+
+/* ===== versie 24: zoals de uitnodiging ===== */
+.h{font-family:"Cormorant SC","Cormorant Garamond",serif;font-weight:500;text-transform:lowercase;letter-spacing:.32em;font-size:clamp(19px,2.3vw,24px);line-height:1.4;color:var(--ink);margin:0 0 6px}
+.center .h{margin-bottom:4px}
+.names{display:block;width:min(100%,330px);margin:14px auto 0;font-size:clamp(54px,9.5vw,72px);line-height:1}
+.names span{display:block;margin:0;font-size:1em;color:var(--ink);vertical-align:0}
+.names .n1{text-align:left}
+.names .n2{text-align:right}
+.names .amp{text-align:center;font-family:"Pinyon Script",cursive;font-size:.9em;line-height:.9;color:var(--goldtxt);margin:-.05em 0}
+.dag{margin-top:20px!important}
+.hart{margin-top:14px!important}
+.metenv{display:inline-flex;align-items:center;gap:8px}
+.sw div{outline:0;margin:6px;box-shadow:none}
+.sw.no div{outline:1px solid var(--line)}
+.slotzin{font-family:"Pinyon Script",cursive;font-size:40px;line-height:1.1;margin:0 0 6px!important}
+@media (max-width:600px){.names{width:min(100%,250px);font-size:46px}}
+.grid4.drie{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));max-width:900px;margin-left:auto;margin-right:auto}
+.kaartje.cadeau .env{display:block;margin:6px auto 0;opacity:.85}
+.tips{margin:4px 0 10px;padding-left:18px}
+.tips li{margin:0 0 4px;font-size:16.5px}
+.card p+p{margin-top:8px}
+
+/* lijst achter de bloemen, zoals op de gedrukte kaart */
+.inv>.vl{z-index:0}
+.inv>.lijst{z-index:1}
+.inv>.bl{z-index:2}
+.inv>.kt{z-index:3}
