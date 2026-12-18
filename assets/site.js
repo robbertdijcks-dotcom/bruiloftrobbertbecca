@@ -171,3 +171,34 @@
     });
   }
 }
+
+// Kattenpootje linksonder: pootafdrukjes lopen over de voet en er klinkt een stille miauw
+(() => {
+  const knop = document.getElementById('poot');
+  if (!knop) return;
+  const voet = knop.closest('footer');
+  let bezig = false;
+  knop.addEventListener('click', () => {
+    if (bezig) return;
+    bezig = true;
+    knop.classList.remove('tik'); void knop.offsetWidth; knop.classList.add('tik');
+    const vorm = knop.querySelector('svg').outerHTML;
+    const breed = voet.clientWidth;
+    const n = Math.max(5, Math.min(12, Math.floor((breed - 120) / 70)));
+    const weg = [];
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement('span');
+      s.className = 'spoor';
+      s.innerHTML = vorm;
+      s.style.left = (64 + i * (breed - 140) / (n - 1)) + 'px';
+      s.style.bottom = (i % 2 ? 16 : 30) + 'px';
+      s.style.setProperty('--r', 'rotate(90deg)');
+      s.style.animationDelay = (i * 0.22) + 's';
+      voet.appendChild(s); weg.push(s);
+    }
+    const m = document.createElement('span');
+    m.className = 'miauw'; m.textContent = 'miauw!';
+    voet.appendChild(m); weg.push(m);
+    setTimeout(() => { weg.forEach(e => e.remove()); bezig = false; }, n * 220 + 2800);
+  });
+})();
