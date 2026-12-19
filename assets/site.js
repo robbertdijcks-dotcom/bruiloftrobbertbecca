@@ -197,7 +197,7 @@
       voet.appendChild(s); weg.push(s);
     }
     const m = document.createElement('span');
-    m.className = 'miauw'; m.textContent = 'miauw!';
+    m.className = 'miauw'; m.textContent = 'meow!';
     voet.appendChild(m); weg.push(m);
     setTimeout(() => { weg.forEach(e => e.remove()); bezig = false; }, n * 220 + 2800);
   });
