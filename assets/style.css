@@ -343,3 +343,16 @@ footer{position:relative}
 .miauw{position:absolute;left:52px;bottom:46px;font-family:"Pinyon Script",cursive;font-size:24px;color:var(--blauw);pointer-events:none;animation:miauw 2.4s ease forwards}
 @keyframes miauw{0%{opacity:0;transform:translateY(8px) scale(.8)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.spoor{animation:none;opacity:.5}.miauw{animation:none}}
+
+/* zwevende gouden blaadjes (assets/blaadjes.js) */
+.blaadjes{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;perspective:700px}
+.blaadjes.voorlaag{z-index:2;opacity:.55}
+.blaadjes.buitje{z-index:3}
+.blaadjes .blad{position:absolute;top:-60px;left:var(--x);width:var(--w);transform-style:preserve-3d;animation:bladval var(--t) linear var(--d) infinite}
+.blaadjes.buitje .blad{animation-iteration-count:1;animation-fill-mode:both;animation-timing-function:cubic-bezier(.3,.1,.6,1)}
+.blaadjes .blad svg{display:block;width:100%;animation:bladtol var(--r) ease-in-out infinite alternate}
+.blaadjes.stil .blad,.blaadjes.stil .blad svg{animation-play-state:paused}
+@keyframes bladval{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),var(--h,800px),0)}}
+@keyframes bladtol{0%{transform:rotateX(0) rotateY(0) rotateZ(var(--z))}50%{transform:rotateX(160deg) rotateY(40deg) rotateZ(calc(var(--z) + 60deg))}100%{transform:rotateX(320deg) rotateY(-30deg) rotateZ(calc(var(--z) + 120deg))}}
+@media (prefers-reduced-motion:reduce){.blaadjes{display:none}}
+.hero .onder{position:relative;z-index:1}
